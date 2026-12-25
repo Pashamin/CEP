@@ -812,6 +812,11 @@
       state.useApi = false;
       return;
     }
+    // GitHub Pages — статический хостинг, API там нет: сразу JS-режим.
+    if (/(^|\.)github\.io$/i.test(location.hostname)) {
+      state.useApi = false;
+      return;
+    }
     try {
       var resp = await fetch('api/health', { cache: 'no-store' });
       if (!resp.ok) return;
