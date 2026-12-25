@@ -1,4 +1,7 @@
 /*
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Pashamin
+ *
  * CEP-2 — Crystal Encryption Protocol (JavaScript-порт для интерфейса).
  *
  * Полностью самодостаточная реализация: SHA-256, HMAC-SHA256, PBKDF2,

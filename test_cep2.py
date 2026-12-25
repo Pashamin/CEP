@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Pashamin
 """Тесты для CEP-2 (запуск: python -m unittest -v test_cep2)."""
 from __future__ import annotations
 

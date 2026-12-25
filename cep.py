@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Pashamin
 """CEP-1 — Crystal Encryption Protocol (учебная версия).
 
 Шифрование текста: собственный 128-битный блочный шифр (сеть Фейстеля

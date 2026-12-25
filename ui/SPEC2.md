@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 Pashamin · см. LICENSE -->
+
 # CEP-2 — Crystal Encryption Protocol: гексагональный кристалл
 
 **Статус:** учебный/экспериментальный авторский шифр. Не для защиты реальных секретов.

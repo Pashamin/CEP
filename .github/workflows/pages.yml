@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Pashamin
+
 name: Deploy CEP-2 UI to GitHub Pages
 
 on:
@@ -6,6 +9,7 @@ on:
     paths:
       - "ui/**"
       - "SPEC2.md"
+      - "LICENSE"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,8 +32,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Sync spec into UI bundle
-        run: cp SPEC2.md ui/SPEC2.md
+      - name: Sync spec and license into UI bundle
+        run: |
+          cp SPEC2.md ui/SPEC2.md
+          cp LICENSE ui/LICENSE
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

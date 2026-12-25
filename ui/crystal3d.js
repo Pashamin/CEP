@@ -1,4 +1,7 @@
 /*
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Pashamin
+ *
  * CEP-2 — 3D-визуализация гексагонального кристалла (Three.js r128).
  *
  * Оптимизация: все 19 столбиков рисуются одним InstancedMesh (1 draw call),

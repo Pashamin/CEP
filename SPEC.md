@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 Pashamin · см. LICENSE -->
+
 # CEP-1 — Crystal Encryption Protocol
 
 **Статус:** учебный/экспериментальный проект. Не для защиты реальных секретов.

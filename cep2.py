@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Pashamin
 """CEP-2 — Crystal Encryption Protocol: гексагональный кристалл (учебная версия).
 
 Блок данных — гексагональный кристалл радиуса 2: 19 ячеек-байт (152 бита).

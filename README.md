@@ -1,4 +1,8 @@
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 Pashamin · см. LICENSE -->
+
 # CEP — Crystal Encryption Protocol
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2f6b45?style=flat-square)](LICENSE)
 
 Учебный авторский шифр текста на **гексагональной решётке** (CEP-2) + интерактивный
 3D-интерфейс, в котором видно, как кристалл растёт из затравки, как работает
@@ -14,6 +18,7 @@
 |---|---|
 | `cep2.py` | Эталонная реализация CEP-2 + CLI (`encrypt`, `decrypt`, `selftest`) |
 | `SPEC2.md` | Спецификация CEP-2: решётка, рост, D₆, key schedule, CTR, HMAC, тест-векторы |
+| `LICENSE` | Лицензия MIT (код и документация CEP; сторонние компоненты — под своими лицензиями) |
 | `ui_server.py` | Локальный сервер интерфейса + JSON API (`/api/health`, `/api/encrypt`, `/api/decrypt`) |
 | `ui/index.html` | 3D-интерфейс: шифрование текста, управление анимацией, инспектор ячеек |
 | `ui/styles.css`, `ui/fonts.css` | Минералогический печатный стиль: бумага, тушь, PT Serif / PT Sans / IBM Plex Mono (шрифты лежат локально в `ui/vendor/fonts`) |
@@ -111,7 +116,7 @@ python ui_server.py --host 0.0.0.0   # слушать не только localhos
 
 Альтернатива без Actions: положить содержимое `ui/` в ветку `gh-pages` и выбрать
 **Deploy from a branch: gh-pages / (root)**. Способ через Actions удобнее —
-`SPEC2.md` подтягивается автоматически.
+`SPEC2.md` и `LICENSE` подтягиваются в `ui/` автоматически.
 
 ## CLI (Python)
 
@@ -142,3 +147,20 @@ python -m unittest -v test_cep     # CEP-1 (v0), опционально
   (encrypt-then-MAC) → токен `CEP2:base64url(...)`.
 
 Подробности, формулы и тест-векторы — в `SPEC2.md`.
+
+## Лицензия
+
+Код и документация CEP распространяются под лицензией **MIT**, © 2026 Pashamin.
+Полный текст — в [`LICENSE`](LICENSE). В каждом авторском файле проекта стоит
+SPDX-шапка `SPDX-License-Identifier: MIT`; в README и в шапке веб-интерфейса —
+бейдж лицензии.
+
+Сторонние компоненты лежат в `ui/vendor/`, не изменялись и **не перелицензируются**
+под MIT — у них собственные лицензии:
+
+- Three.js r128 и OrbitControls — MIT, текст в `ui/vendor/THREE-LICENSE.txt`;
+- шрифты PT Sans, PT Serif — SIL Open Font License 1.1, `ui/vendor/fonts/OFL-PT.txt`;
+- шрифт IBM Plex Mono — SIL Open Font License 1.1, `ui/vendor/fonts/OFL-IBM-Plex.txt`.
+
+Лицензия не является гарантией криптографической стойкости: CEP-2 остаётся
+учебным/экспериментальным шифром и не предназначен для защиты реальных секретов.

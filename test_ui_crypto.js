@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Pashamin
+//
 // Паритет JS-реализации CEP-2 с Python-эталоном (SPEC2.md).
 // Запуск: node test_ui_crypto.js
 'use strict';
