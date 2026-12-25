@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CEP-2 — кристаллографический учебный шифр и его интерактивная 3D-модель">
+  <title>CEP-2 · Crystal Encryption Protocol</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="mast-brand">
+        <svg class="gem" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M22 3.5 38.3 12.75v18.5L22 40.5 5.7 31.25v-18.5L22 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M22 3.5 14.6 12.75 5.7 12.75M22 3.5l7.4 9.25 8.9 0M14.6 12.75 22 22l7.4-9.25M22 22v18.5M14.6 12.75 5.7 31.25M29.4 12.75l8.9 18.5M22 22 5.7 31.25M22 22l16.3 9.25" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+          <path d="M22 22 14.6 12.75 22 3.5l7.4 9.25Z" fill="currentColor" opacity="0.22"/>
+        </svg>
+        <div class="mast-titles">
+          <span class="mast-overline">Crystal Encryption Protocol · гексагональный шифр · ред. 2</span>
+          <h1 class="mast-title">CEP-2 <em>кристалл</em></h1>
+        </div>
+      </div>
+      <p class="mast-note"><strong>Учебный шифр.</strong> Не для реальных секретов. <a href="SPEC2.md" target="_blank" rel="noopener">Спецификация</a></p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============================ LEFT ============================ -->
+    <aside class="col-left">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">01</span><h2>Шифрование текста</h2></div>
+          <span class="chip">scrypt → CTR → HMAC</span>
+        </div>
+
+        <label class="field-label" for="plainText">Открытый текст</label>
+        <textarea id="plainText" rows="3" spellcheck="false">Привет, CEP-2!</textarea>
+
+        <label class="field-label" for="password">Пароль</label>
+        <div class="password-row">
+          <input id="password" type="password" value="пароль" autocomplete="off" spellcheck="false">
+          <button id="togglePw" class="btn square ghost" type="button" title="Показать пароль" aria-label="Показать пароль">👁</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="encryptBtn" class="btn primary" type="button">Зашифровать</button>
+          <button id="decryptBtn" class="btn ghost" type="button">Расшифровать</button>
+        </div>
+
+        <label class="field-label" for="tokenField">Токен CEP2</label>
+        <textarea id="tokenField" class="mono" rows="4" spellcheck="false" placeholder="CEP2:…"></textarea>
+
+        <div class="inline-row">
+          <span id="cryptoStatus" class="status">Готово к работе</span>
+          <button id="copyTokenBtn" class="btn tiny ghost" type="button">Копировать</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">02</span><h2>Затравка для 3D</h2></div>
+          <span class="chip">key × block</span>
+        </div>
+        <p class="hint">Кристалл показывает шифрование одного 19-байтного блока. При шифровании текста это первый блок CTR-гаммы: <code>nonce ‖ counter ‖ «CEP»</code>.</p>
+        <div class="seed-summary">
+          <div><span>Входной блок</span><code id="seedInputSummary">—</code></div>
+          <div><span>Выход · гамма</span><code id="seedOutputSummary">—</code></div>
+        </div>
+        <details class="seed-details" id="seedDetails">
+          <summary>Ручная затравка (hex)</summary>
+          <label class="field-label" for="keyHex">Ключ · 32 байта · 64 hex</label>
+          <input id="keyHex" class="mono" spellcheck="false" autocomplete="off">
+          <label class="field-label" for="blockHex">Блок · 19 байт · 38 hex</label>
+          <input id="blockHex" class="mono" spellcheck="false" autocomplete="off">
+          <div class="btn-row wrap">
+            <button id="applySeedBtn" class="btn small primary" type="button">Применить</button>
+            <button id="randomSeedBtn" class="btn small ghost" type="button">Случайные</button>
+            <button id="specSeedBtn" class="btn small ghost" type="button">Вектор из SPEC</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card small-card">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">03</span><h2>Стадии эпохи</h2></div>
+        </div>
+        <ol class="stage-list">
+          <li class="growth"><span class="stage-swatch"></span><div><b>Рост</b><span>19 ячеек по кольцам; ячейка прибавляет вклад соседей, <i>g₀</i>, <i>g₁</i> и свой номер.</span></div></li>
+          <li class="symmetry"><span class="stage-swatch"></span><div><b>Симметрия D₆</b><span>Один из 12 элементов: поворот на 60° или отражение. Атомы меняют места.</span></div></li>
+          <li class="impurity"><span class="stage-swatch"></span><div><b>Примеси</b><span>К каждой ячейке прибавляется <i>imp[i]</i> из материала эпохи.</span></div></li>
+        </ol>
+        <div class="ring-legend">
+          <span><i class="ring r0"></i>затравка #0</span>
+          <span><i class="ring r1"></i>кольцо 1 · #1–6</span>
+          <span><i class="ring r2"></i>кольцо 2 · #7–18</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ============================ CENTER ============================ -->
+    <section class="col-center">
+      <div class="workplate" id="workplate" data-stage="idle">
+        <div class="workplate-head">
+          <div class="plate-title">
+            <h2>Кристаллизация блока</h2>
+            <span class="plate-sub">19 ячеек · 152 бита · 12 эпох</span>
+          </div>
+          <div class="plate-readout">
+            <div class="readout-epoch">
+              <span class="readout-label">эпоха</span>
+              <span class="readout-value"><b id="hudEpoch">01</b><i>/ 12</i></span>
+            </div>
+            <div class="readout-sep"></div>
+            <div class="readout-stage">
+              <span class="readout-label">стадия</span>
+              <span id="hudStage" class="stage-chip growth">Рост кристалла</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport" data-stage="idle">
+          <canvas id="scene"></canvas>
+          <div id="labelsLayer" class="labels-layer" aria-hidden="true"></div>
+          <div class="viewport-tools">
+            <button id="labelsBtn" class="tool-btn active" type="button" title="Показать/скрыть номера ячеек" aria-pressed="true">#</button>
+            <button id="autoRotateBtn" class="tool-btn active" type="button" title="Автоповорот" aria-pressed="true">⟳</button>
+            <button id="resetCameraBtn" class="tool-btn" type="button" title="Сбросить камеру">⌂</button>
+          </div>
+          <div id="webglFallback" class="webgl-fallback" hidden>
+            <b>3D-сцена недоступна</b>
+            <span>WebGL отключён или не поддерживается. Шифрование и расчёты работают.</span>
+          </div>
+        </div>
+        <div class="plate-legend">
+          <span><i class="swatch swatch-low"></i>0</span>
+          <span class="legend-gradient"></span>
+          <span><i class="swatch swatch-high"></i>255</span>
+          <em>высота и цвет столбика = значение ячейки</em>
+          <span class="legend-hint">перетаскивайте — вращение · колесо — масштаб · клик по ячейке — инспектор</span>
+        </div>
+
+        <div class="transport">
+          <div class="transport-main">
+            <button id="playBtn" class="btn primary play-btn" type="button"><span id="playIcon">▶</span><span id="playLabel">Запустить</span></button>
+            <button id="stepBtn" class="btn ghost" type="button" title="Следующее событие">Шаг</button>
+            <button id="resetBtn" class="btn ghost" type="button" title="Вернуться к началу">Сброс</button>
+            <div class="speed-group" id="speedGroup" role="group" aria-label="Скорость анимации">
+              <button type="button" data-speed="0.5" class="speed-btn">0.5×</button>
+              <button type="button" data-speed="1" class="speed-btn">1×</button>
+              <button type="button" data-speed="2" class="speed-btn active">2×</button>
+              <button type="button" data-speed="4" class="speed-btn">4×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="progress-track"><div id="eventProgress" class="progress-fill"></div></div>
+          <div class="epoch-dots" id="epochDots" aria-label="Эпохи кристаллизации"></div>
+          <div id="hudStep" class="hud-step">Эпоха 1 · затравка готова · нажмите «Запустить» или «Шаг»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RIGHT ============================ -->
+    <aside class="col-right">
+      <section class="card process-card" id="processCard" data-stage="idle">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">04</span><h2>Что происходит</h2></div>
+          <span id="processBadge" class="stage-chip growth">Рост</span>
+        </div>
+        <div id="processTitle" class="process-title">Затравка готова</div>
+        <div id="processBody" class="process-body"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">05</span><h2>Ячейка <span id="cellIndex" class="cell-id">#0</span></h2></div>
+          <span id="cellRing" class="chip">затравка</span>
+        </div>
+        <div class="cell-grid">
+          <div><span>Координаты</span><b id="cellCoords">(0, 0)</b></div>
+          <div><span>Значение</span><b id="cellValue">0x00 · 0</b></div>
+          <div><span>Соседей</span><b id="cellNbCount">6</b></div>
+          <div><span>Роль</span><b id="cellRole">центр · затравка</b></div>
+        </div>
+        <div class="field-label">Соседи по направлениям, по кругу</div>
+        <div id="cellNeighbors" class="neighbor-chips"></div>
+        <p class="hint">Кликните по столбику в 3D или по соседу, чтобы перейти к ячейке.</p>
+      </section>
+
+      <section class="card help-card">
+        <div class="card-head">
+          <div class="card-title"><span class="card-no">06</span><h2>Что за что отвечает</h2></div>
+        </div>
+        <details open>
+          <summary>Решётка и ячейки</summary>
+          <p>Блок — гексагон радиуса 2: <b>19 ячеек-байт</b> (152 бита). Центр <code>#0</code> — затравка, <code>#1–6</code> — первое кольцо, <code>#7–18</code> — внешнее. У внешнего кольца часть соседей за гранью — «вакуум», значение 0.</p>
+        </details>
+        <details>
+          <summary>Рост кристалла · grow</summary>
+          <p>За эпоху 19 ячеек обновляются по очереди, от центра наружу. Ячейка <code>i</code> прибавляет <code>deposit(соседи, i, g₀, g₁) mod 256</code>. Функция не зависит от самой ячейки — поэтому растворение вычитает те же вклады в обратном порядке.</p>
+          <p>В <code>deposit</code> входят 6 соседей по кругу, произведения <code>v0·v3 + v1·v4 + v2·v5</code>, байты <code>g₀</code>, <code>g₁</code> и номер ячейки.</p>
+        </details>
+        <details>
+          <summary>Симметрия D₆</summary>
+          <p>Двенадцать элементов: 6 поворотов <code>R(q,r) = (−r, q+r)</code> (по 60°) и 6 отражений <code>S(q,r) = (q+r, −r)</code> с поворотом. Ключ выбирает элемент на эпоху; атомы меняют позиции, значения не пересчитываются.</p>
+        </details>
+        <details>
+          <summary>Примеси и key schedule</summary>
+          <p>32-байтный ключ разворачивается в 8 слов. На каждую из 12 эпох — 3 шага микширования с π-константами, затем материал: <code>imp[19]</code>, <code>g₀</code>, <code>g₁</code>, номер симметрии. Примеси прибавляются после симметрии.</p>
+        </details>
+        <details>
+          <summary>CTR, пароль и HMAC</summary>
+          <p>Пароль → <code>scrypt(N=16384, r=8, p=1)</code> → материал → два ключа через HMAC с метками <code>CEP-2/enc</code> и <code>CEP-2/mac</code>.</p>
+          <p>Блок гаммы <code>E(nonce ‖ counter ‖ «CEP»)</code> накладывается XOR на текст. Токен: <code>CEP2:base64url(header ‖ ciphertext ‖ tag)</code>. <code>tag = HMAC-SHA256(mac_key, header ‖ ciphertext)</code>, проверяется до расшифровки.</p>
+        </details>
+        <p class="help-foot">Полная спецификация — <code>SPEC2.md</code>. Авторский учебный шифр без независимого криптоанализа.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="cep2.js"></script>
+  <script src="crystal3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
